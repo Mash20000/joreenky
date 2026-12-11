@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joreenky Web Development | Build. Innovate. Grow.</title>
+<meta name="description" content="Joreenky builds websites for businesses. Customers order any time, from anywhere. Order your website on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#061B4D; --blue:#0A7CF0; --blue-d:#0536A0; --ink:#0d1b3d; --muted:#51607f;
+  --bg:#ffffff; --soft:#f2f7ff; --line:#dbe6f7; --green:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.15;color:var(--navy)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Montserrat;font-weight:900;font-size:22px;color:var(--navy);letter-spacing:.5px}
+.brand span{color:var(--blue)}
+.brand svg{width:40px;height:40px}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:linear-gradient(90deg,var(--blue-d),var(--blue));color:#fff;box-shadow:0 8px 22px rgba(10,124,240,.3)}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.3)}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.menu-btn{display:none;background:none;border:0;font-size:28px;color:var(--navy);cursor:pointer}
+
+/* hero */
+.hero{background:radial-gradient(1000px 500px at 85% -10%,#d8e9ff 0,transparent 60%),var(--soft);padding:90px 0 80px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--blue-d);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:19px;color:var(--muted);margin:20px 0 30px;max-width:540px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:420px;filter:drop-shadow(0 20px 40px rgba(6,27,77,.18))}
+.tagbar{margin-top:44px;display:inline-block;background:linear-gradient(90deg,var(--blue-d),var(--blue));color:#fff;font-style:italic;font-weight:600;padding:10px 30px;border-radius:999px}
+
+/* sections */
+.head{text-align:center;max-width:640px;margin:0 auto 46px}
+.head h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.head p{color:var(--muted);margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:box-shadow .2s, transform .2s}
+.card:hover{box-shadow:0 14px 34px rgba(6,27,77,.1);transform:translateY(-4px)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.alt{background:var(--soft)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.step{position:relative;background:#fff;border-radius:18px;padding:28px 24px;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Montserrat}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.work a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.work a:hover{border-color:var(--blue);box-shadow:0 14px 34px rgba(10,124,240,.14);transform:translateY(-4px)}
+.work .tag{font-size:12px;font-weight:700;color:var(--blue-d);background:var(--soft);padding:4px 10px;border-radius:999px;align-self:flex-start}
+.work h3{font-size:18px}
+.work p{color:var(--muted);font-size:14.5px;flex:1}
+.work .go{color:var(--blue);font-weight:600;font-size:14px}
+
+/* order form */
+.order{background:linear-gradient(160deg,var(--navy),#0b2f7d);color:#fff}
+.order .head h2,.order .head p{color:#fff}
+.order .head p{opacity:.8}
+form{background:#fff;color:var(--ink);max-width:760px;margin:0 auto;border-radius:22px;padding:34px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--navy)}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,124,240,.14)}
+textarea{min-height:110px;resize:vertical}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.checks label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14.5px}
+.checks label:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.checks input{accent-color:var(--blue);width:18px;height:18px}
+.err{color:#c62828;font-size:13px;margin-top:4px;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:#c62828}
+.submit{width:100%;justify-content:center;font-size:17px;padding:16px}
+.note{text-align:center;font-size:13px;color:var(--muted);margin-top:12px}
+.sent{display:none;text-align:center;margin-top:16px;background:#e9fbf0;color:#14693a;padding:12px;border-radius:12px;font-size:14.5px}
+
+/* contact + footer */
+.contact{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+footer{background:var(--navy);color:#c9d6f2;padding:34px 0;text-align:center;font-size:14.5px}
+footer b{color:#fff;font-family:Montserrat}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.5)}
+.float svg{width:32px;height:32px;fill:#fff}
+
+@media(max-width:860px){
+  .hero .grid{grid-template-columns:1fr}
+  .hero-art{order:-1}.hero-art svg{max-width:260px}
+  nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 20px;gap:16px;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  .menu-btn{display:block}
+  .row{grid-template-columns:1fr;gap:0}
+  form{padding:24px 18px}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Logo symbol reused in several places -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0536A0"/><stop offset="1" stop-color="#0A9BFF"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <path d="M52 8h26v54c0 22-14 38-40 42l-18 2c20-4 30-14 32-30z" fill="#061B4D"/>
+      <path d="M8 88c8-22 44-48 90-70 8-4 14-4 14 2 0 12-24 34-60 50C36 82 12 98 8 88z" fill="url(#sw)" opacity=".95"/>
+      <rect x="6" y="14" width="12" height="12" rx="2" fill="#0A7CF0"/><rect x="22" y="6" width="9" height="9" rx="2" fill="#0A7CF0"/>
+      <rect x="22" y="30" width="12" height="12" rx="2" fill="#0536A0"/><rect x="38" y="18" width="8" height="8" rx="2" fill="#0A7CF0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><svg><use href="#mark"/></svg>JOREEN<span>KY</span></a>
+    <nav>
+      <button class="menu-btn" id="menu" aria-label="Menu">☰</button>
+      <ul id="links">
+        <li><a href="#why">Why a website</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#work">Our work</a></li>
+        <li><a href="#order" class="btn btn-blue" style="padding:9px 20px">Order now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="pill">Joreenky Web Development</span>
+      <h1>Your shop closes.<br><em>Your website doesn't.</em></h1>
+      <p class="lead">We build websites for businesses. Your customers can order your goods or book your services at any hour, from anywhere, without waiting for you to open.</p>
+      <div class="cta">
+        <a href="#order" class="btn btn-blue">Order your website</a>
+        <a href="#work" class="btn btn-ghost">See our work</a>
+      </div>
+      <div class="tagbar">Build · Innovate · Grow</div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 320" role="img" aria-label="Laptop showing code">
+        <rect x="60" y="30" width="280" height="190" rx="14" fill="#fff" stroke="#061B4D" stroke-width="8"/>
+        <path d="M150 100l-34 34 34 34M250 100l34 34-34 34M215 82l-30 104" fill="none" stroke="#0A7CF0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M30 232h340l-24 30H54z" fill="#061B4D"/>
+        <rect x="20" y="250" width="30" height="30" rx="4" fill="#0A7CF0" opacity=".8"/><rect x="354" y="40" width="24" height="24" rx="4" fill="#0A7CF0"/><rect x="334" y="14" width="14" height="14" rx="3" fill="#0536A0"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2>Why your business needs a website</h2>
+      <p>When the shop shuts in the evening, a website keeps working for you.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ico">🕒</div><h3>Open every hour</h3><p>Customers order goods or book services any time, from wherever they are.</p></div>
+      <div class="card"><div class="ico">📍</div><h3>A real, trusted shop</h3><p>We add a map so customers see you're a physical business they can find.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>Built your way</h3><p>No one-size-fits-all template. Your website looks and works the way you want.</p></div>
+      <div class="card"><div class="ico">➕</div><h3>Easy to grow</h3><p>Want a staff section or a new feature later? We add it for you easily.</p></div>
+      <div class="card"><div class="ico">🛠️</div><h3>We stay with you</h3><p>Payment details changed? We're here to update them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ordering is simple</h2>
+      <p>No long meetings. Fill in a short form and talk to us on WhatsApp.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Fill the form</h3><p>Tell us about your business and what you want on your website.</p></div>
+      <div class="step"><h3>Send on WhatsApp</h3><p>One tap sends your order to us with every detail filled in.</p></div>
+      <div class="step"><h3>We build it</h3><p>We design your website your way and share it with you for review.</p></div>
+      <div class="step"><h3>You go live</h3><p>Customers start ordering. We stay on hand for changes and updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Websites we have built</h2>
+      <p>A few of our projects. Open them and see for yourself.</p>
+    </div>
+    <div class="work">
+      <a href="https://mashportfolio.vercel.app" target="_blank" rel="noopener"><span class="tag">Portfolio</span><h3>Mash Portfolio</h3><p>A portfolio and service-booking website.</p><span class="go">Visit site →</span></a>
+      <a href="https://onlineshop.vercel.app" target="_blank" rel="noopener"><span class="tag">E-commerce</span><h3>Online Shop</h3><p>An online shop where customers browse and order products.</p><span class="go">Visit site →</span></a>
+      <a href="https://script.google.com/macros/s/AKfycbx0oZw1STOYM71Cp7VWxNyd4elfnFOkbrIRkyXZcq-UCYKBFigGlLNwpBsqOQ3dqBo3Yw/exec" target="_blank" rel="noopener"><span class="tag">Healthcare</span><h3>Hospital Management App</h3><p>Manage hospital records and daily operations in one place.</p><span class="go">Open app →</span></a>
+      <a href="https://script.google.com/macros/s/AKfycbxYoxzgeRKkjdr9AHPlio7PjYJuEZdQs73Qe4rH8GDDrGY6WsEJMg52ru_3XhxAp0lH/exec" target="_blank" rel="noopener"><span class="tag">Education</span><h3>Exam Analyzer (improved)</h3><p>Analyse school exam results quickly and clearly.</p><span class="go">Open app →</span></a>
+      <a href="https://script.google.com/macros/s/AKfycbxW0px_0FIbYnNcU8TmkCAamiCFudNwluszswmmrhXtALr1PwgubxH_9A2xAzEZ-scI/exec" target="_blank" rel="noopener"><span class="tag">Education</span><h3>Exam Analyzer</h3><p>The first version of our exam analysis tool.</p><span class="go">Open app →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="head">
+      <h2>Order your website</h2>
+      <p>Fill in the form below. When you tap the button, WhatsApp opens with your order ready to send to us.</p>
+    </div>
+
+    <form id="orderForm" novalidate>
+      <div class="row">
+        <div class="field"><label class="l" for="name">Your name *</label><input type="text" id="name" autocomplete="name" placeholder="e.g. Jane Wanjiru"><div class="err">Please enter your name.</div></div>
+        <div class="field"><label class="l" for="phone">Your phone number *</label><input type="tel" id="phone" autocomplete="tel" placeholder="e.g. 0712 345 678"><div class="err">Please enter a valid phone number.</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="l" for="biz">Business name *</label><input type="text" id="biz" placeholder="e.g. Wanjiru Hardware"><div class="err">Please enter your business name.</div></div>
+        <div class="field"><label class="l" for="type">Type of business *</label>
+          <select id="type">
+            <option value="">Choose one…</option>
+            <option>Shop / Retail</option><option>Restaurant / Food</option><option>School / Education</option>
+            <option>Hospital / Clinic</option><option>Salon / Beauty</option><option>Electronics / Hardware</option>
+            <option>Services / Consulting</option><option>Other</option>
+          </select><div class="err">Please choose your business type.</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="l" for="kind">What do you need? *</label>
+          <select id="kind">
+            <option value="">Choose one…</option>
+            <option>Online shop (customers order goods)</option><option>Booking website (customers book services)</option>
+            <option>Business / company website</option><option>Management system (school, hospital, etc.)</option>
+            <option>Not sure yet, I need advice</option>
+          </select><div class="err">Please choose what you need.</div></div>
+        <div class="field"><label class="l" for="when">When do you need it?</label>
+          <select id="when"><option value="">Not specified</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>I'm flexible</option></select></div>
+      </div>
+
+      <div class="field">
+        <label class="l">Features you want</label>
+        <div class="checks">
+          <label><input type="checkbox" name="feat" value="Customers can order online"> Customers order online</label>
+          <label><input type="checkbox" name="feat" value="Map showing my shop location"> Map of my shop</label>
+          <label><input type="checkbox" name="feat" value="M-Pesa payments"> M-Pesa payments</label>
+          <label><input type="checkbox" name="feat" value="Staff / team section"> Staff / team section</label>
+          <label><input type="checkbox" name="feat" value="WhatsApp order button"> WhatsApp order button</label>
+          <label><input type="checkbox" name="feat" value="Admin dashboard to manage products/orders"> Admin dashboard</label>
+          <label><input type="checkbox" name="feat" value="Photo gallery"> Photo gallery</label>
+          <label><input type="checkbox" name="feat" value="Contact form"> Contact form</label>
+        </div>
+      </div>
+
+      <div class="field"><label class="l" for="loc">Shop location (town / area)</label><input type="text" id="loc" placeholder="Helps us place your shop on the map"></div>
+      <div class="field"><label class="l" for="notes">Anything else we should know?</label><textarea id="notes" placeholder="Colours you like, products you sell, websites you admire…"></textarea></div>
+
+      <button type="submit" class="btn btn-wa submit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.400 2.500 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.700-.1 1.400z"/></svg>
+        Send order on WhatsApp
+      </button>
+      <p class="note">Your order goes straight to Joreenky on WhatsApp. Nothing is stored on this website.</p>
+      <div class="sent" id="sent">WhatsApp should now be open with your order. If it didn't open, use the button below.<br><a id="fallback" class="btn btn-wa" style="margin-top:10px" target="_blank" rel="noopener">Open WhatsApp</a></div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Prefer to talk first?</h2>
+      <p>Message us on WhatsApp and we'll answer your questions.</p>
+    </div>
+    <div class="contact">
+      <a class="btn btn-wa" href="https://wa.me/254798890529" target="_blank" rel="noopener">WhatsApp 0798 890 529</a>
+      <a class="btn btn-wa" href="https://wa.me/254706919481" target="_blank" rel="noopener">WhatsApp 0706 919 481</a>
+      <a class="btn btn-ghost" href="mailto:Johnmakumi29@mail.com">Email us</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>JOREENKY</b> Web Development · Build · Innovate · Grow</p>
+    <p style="margin-top:6px">© <span id="yr"></span> Joreenky. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="float" href="https://wa.me/254798890529" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.100c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.200 1 2.200 1.400 2.500 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.400z"/></svg>
+</a>
+
+<script>
+// ---- Settings: change the WhatsApp number that receives orders here ----
+var ORDER_NUMBER = "254798890529"; // 0798890529 in international format
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.getElementById("menu").addEventListener("click", function(){
+  document.getElementById("links").classList.toggle("open");
+});
+document.querySelectorAll("#links a").forEach(function(a){
+  a.addEventListener("click", function(){ document.getElementById("links").classList.remove("open"); });
+});
+
+function val(id){ return document.getElementById(id).value.trim(); }
+function mark(id, bad){ document.getElementById(id).closest(".field").classList.toggle("bad", bad); return bad; }
+
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var phoneDigits = val("phone").replace(/\D/g, "");
+  var bad = [
+    mark("name", val("name").length < 2),
+    mark("phone", phoneDigits.length < 9),
+    mark("biz", val("biz").length < 2),
+    mark("type", !val("type")),
+    mark("kind", !val("kind"))
+  ].some(Boolean);
+  if (bad) { document.querySelector(".field.bad").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+
+  var feats = Array.prototype.map.call(document.querySelectorAll('input[name="feat"]:checked'), function(c){ return "• " + c.value; });
+  var lines = [
+    "*NEW WEBSITE ORDER - Joreenky*",
+    "",
+    "*Name:* " + val("name"),
+    "*Phone:* " + val("phone"),
+    "*Business:* " + val("biz"),
+    "*Business type:* " + val("type"),
+    "*Needs:* " + val("kind")
+  ];
+  if (val("when")) lines.push("*Timeline:* " + val("when"));
+  if (val("loc")) lines.push("*Shop location:* " + val("loc"));
+  if (feats.length) { lines.push("", "*Features wanted:*"); lines = lines.concat(feats); }
+  if (val("notes")) lines.push("", "*Notes:* " + val("notes"));
+  lines.push("", "Sent from the Joreenky website");
+
+  var url = "https://wa.me/" + ORDER_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  document.getElementById("fallback").href = url;
+  document.getElementById("sent").style.display = "block";
+  window.open(url, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
